@@ -231,7 +231,7 @@ Configure `target` in STM32CubeMX
                 "load out/Appli/<target>/<build-type>/Appli.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main"
+                "tbreak main"
             ```
 
             - add commands into customResetCommands
@@ -244,7 +244,7 @@ Configure `target` in STM32CubeMX
                 "load out/Appli/<target>/<build-type>/Appli.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main",
+                "tbreak main",
                 "continue"
             ```
 

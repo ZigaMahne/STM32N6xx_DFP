@@ -173,8 +173,6 @@ Configure `target` in STM32CubeMX
     - **FLASH MODE**
         - Set the boot mode configuration in **flash mode** and reset board
           > To flash an unprogrammed (virgin) `target`, ensure that the board is in development mode.
-        - Open `.vscode\launch.json` file and modify configuration named "STLink@pyOCD (launch)" under **initCommands** and **customResetCommands**:
-            - Modify the command from **tbreak main** to **thbreak main**
         - Click **Load & Debug application** button and now program should wait in main function to start debug
         - With Continue (F5) button, LED should blink in flash mode
 
@@ -195,7 +193,7 @@ Configure `target` in STM32CubeMX
                 "load out/FSBL/<target>/<build-type>/FSBL.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main"
+                "tbreak main"
             ```
 
             - add commands into customResetCommands
@@ -208,7 +206,7 @@ Configure `target` in STM32CubeMX
                 "load out/FSBL/<target>/<build-type>/FSBL.hex",
                 "set $pc = Reset_Handler",
                 "set $sp = (int) &Image$$ARM_LIB_STACK$$ZI$$Limit",
-                "thbreak main",
+                "tbreak main",
                 "continue"
             ```
 
